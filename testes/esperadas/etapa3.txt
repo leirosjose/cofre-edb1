@@ -1,0 +1,108 @@
+
+== cofre 1_exemplo_do_enunciado ==
+$ cofre [--get] [chave1]   (senha: abc)
+segredo
+(codigo 0)
+$ cofre [--get] [chave1]   (senha: abd)
+(codigo 3)
+$ cofre [--get] [chave2]
+valor livre
+(codigo 0)
+
+== cofre 2_operacoes ==
+$ cofre [--add] [--safe] [chave1] [segredo do banco]   (senha: minha senha forte)
+chave1
+(codigo 0)
+$ cofre [--get] [chave1]   (senha: minha senha forte)
+segredo do banco
+(codigo 0)
+$ cofre [--set] [chave1] [novo segredo]   (senha: minha senha forte)
+chave1
+(codigo 0)
+$ cofre [--get] [chave1]   (senha: minha senha forte)
+novo segredo
+(codigo 0)
+$ cofre [--add] [chave2] [valor livre]
+chave2
+(codigo 0)
+$ cofre [--get] [chave2]
+valor livre
+(codigo 0)
+$ cofre [--remove] [chave1]   (senha: minha senha forte)
+chave1
+(codigo 0)
+$ cofre [--get] [chave1]
+(codigo 2)
+$ cofre [--get] [chave2]
+valor livre
+(codigo 0)
+
+== cofre 3_senha ==
+$ cofre [--add] [--safe] [email] [correio#2026]   (senha: minha senha forte)
+email
+(codigo 0)
+$ cofre [--add] [--safe] [wifi] [rede da casa]   (senha: outra senha)
+wifi
+(codigo 0)
+$ cofre [--get] [email]   (senha: outra senha)
+(codigo 3)
+$ cofre [--get] [email]   (senha: minha senha fraca)
+(codigo 3)
+$ cofre [--get] [email]   (senha: minha senha forte)
+correio#2026
+(codigo 0)
+$ cofre [--get] [wifi]   (senha: minha senha forte)
+(codigo 3)
+$ cofre [--get] [wifi]   (senha: outra senha)
+rede da casa
+(codigo 0)
+$ cofre [--set] [email] [trocada sem senha]   (senha: outra senha)
+(codigo 3)
+$ cofre [--get] [email]   (senha: minha senha forte)
+correio#2026
+(codigo 0)
+$ cofre [--remove] [email]   (senha: outra senha)
+(codigo 3)
+$ cofre [--get] [email]   (senha: minha senha forte)
+correio#2026
+(codigo 0)
+confere: o arquivo nao guarda as senhas: ok
+confere: o arquivo nao guarda os valores seguros: ok
+$ cofre [--add] [--safe] [email2] [correio#2026]   (senha: minha senha forte)
+email2
+(codigo 0)
+confere: sal, nonce e cifrado nunca se repetem: ok
+
+== cofre 4_chaves_e_uso ==
+$ cofre [--add] [login] [ana]
+login
+(codigo 0)
+$ cofre [--add] [--safe] [login] [carla]   (senha: minha senha forte)
+(codigo 2)
+$ cofre [--get] [login]
+ana
+(codigo 0)
+$ cofre [--add] [--safe] [so_chave]
+(codigo 1)
+$ cofre [--add] [--safe] [conta do banco] [disse "oi" \o/]   (senha: minha senha forte)
+conta do banco
+(codigo 0)
+$ cofre [--get] [conta do banco]   (senha: minha senha forte)
+disse "oi" \o/
+(codigo 0)
+
+== cofre 5_adulterado ==
+$ cofre [--add] [--safe] [banco] [senha do internet banking]   (senha: minha senha forte)
+banco
+(codigo 0)
+$ cofre [--set] [banco] [senha nova do banco]   (senha: minha senha forte)
+banco
+(codigo 0)
+confere: set troca o sal, o nonce e o cifrado: ok
+$ cofre [--get] [banco]   (senha: minha senha forte)
+(codigo 3)
+$ cofre [--get] [banca]   (senha: minha senha forte)
+(codigo 3)
+$ cofre [--get] [banco]   (senha: minha senha forte)
+senha nova do banco
+(codigo 0)

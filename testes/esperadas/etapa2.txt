@@ -1,0 +1,151 @@
+
+== cofre 1_operacoes ==
+$ cofre [--get] [chave2]
+(codigo 2)
+$ cofre [--add] [chave2] [valor livre]
+chave2
+(codigo 0)
+$ cofre [--get] [chave2]
+valor livre
+(codigo 0)
+$ cofre [--set] [chave2] [novo valor livre]
+chave2
+(codigo 0)
+$ cofre [--get] [chave2]
+novo valor livre
+(codigo 0)
+$ cofre [--add] [outra] [segunda entrada]
+outra
+(codigo 0)
+$ cofre [--remove] [chave2]
+chave2
+(codigo 0)
+$ cofre [--get] [chave2]
+(codigo 2)
+$ cofre [--get] [outra]
+segunda entrada
+(codigo 0)
+confere: safe.json existe depois das operacoes: ok
+confere: nao sobrou safe.json.tmp: ok
+
+== cofre 2_chaves ==
+$ cofre [--add] [login] [ana]
+login
+(codigo 0)
+$ cofre [--add] [login] [bia]
+(codigo 2)
+$ cofre [--get] [login]
+ana
+(codigo 0)
+$ cofre [--set] [inexistente] [x]
+(codigo 2)
+$ cofre [--remove] [inexistente]
+(codigo 2)
+$ cofre [--add] [conta do banco] [agencia 1234]
+conta do banco
+(codigo 0)
+$ cofre [--get] [conta do banco]
+agencia 1234
+(codigo 0)
+$ cofre [--add] [citacao] [disse "oi", {ok}: \o/]
+citacao
+(codigo 0)
+$ cofre [--get] [citacao]
+disse "oi", {ok}: \o/
+(codigo 0)
+$ cofre [--add] [chave "com" aspas] [valor\com\barras]
+chave "com" aspas
+(codigo 0)
+$ cofre [--get] [chave "com" aspas]
+valor\com\barras
+(codigo 0)
+$ cofre [--add] [vazio] []
+vazio
+(codigo 0)
+$ cofre [--get] [vazio]
+
+(codigo 0)
+$ cofre [--get] [login]
+ana
+(codigo 0)
+
+== cofre 3_uso ==
+$ cofre
+(codigo 1)
+$ cofre [--get]
+(codigo 1)
+$ cofre [--get] [a] [b]
+(codigo 1)
+$ cofre [--add] [so_chave]
+(codigo 1)
+$ cofre [--add] [a] [b] [c]
+(codigo 1)
+$ cofre [--set] [so_chave]
+(codigo 1)
+$ cofre [--remove]
+(codigo 1)
+$ cofre [--apagar] [x]
+(codigo 1)
+$ cofre [get] [x]
+(codigo 1)
+
+== cofre 4_arquivo ==
+$ cofre [--get] [x]
+(codigo 4)
+$ cofre [--add] [y] [z]
+(codigo 4)
+confere: arquivo invalido nao e sobrescrito: ok
+$ cofre [--get] [x]
+(codigo 4)
+$ cofre [--get] [x]
+(codigo 4)
+$ cofre [--get] [x]
+(codigo 2)
+$ cofre [--add] [x] [agora sim]
+x
+(codigo 0)
+$ cofre [--get] [x]
+agora sim
+(codigo 0)
+$ cofre [--get] [a]
+um
+(codigo 0)
+$ cofre [--get] [b]
+dois
+(codigo 0)
+
+== cofre 5_entrada_segura_intacta ==
+$ cofre [--get] [chave2]
+valor livre
+(codigo 0)
+$ cofre [--add] [chave3] [terceira]
+chave3
+(codigo 0)
+confere: o sal da chave1 continua no arquivo: ok
+confere: o nonce da chave1 continua no arquivo: ok
+confere: o valor da chave1 continua no arquivo: ok
+$ cofre [--remove] [chave2]
+chave2
+(codigo 0)
+$ cofre [--get] [chave3]
+terceira
+(codigo 0)
+
+== cofre 6_volume ==
+300 insercoes, 0 falhas
+150 remocoes, 0 falhas
+150 chaves encontradas (esperado: as 150 impares)
+$ cofre [--get] [k1]
+valor 1
+(codigo 0)
+$ cofre [--get] [k2]
+(codigo 2)
+$ cofre [--get] [k299]
+valor 299
+(codigo 0)
+$ cofre [--add] [k2] [voltou]
+k2
+(codigo 0)
+$ cofre [--get] [k2]
+voltou
+(codigo 0)

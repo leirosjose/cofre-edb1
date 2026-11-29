@@ -1,0 +1,12 @@
+{
+  "chave2": {
+    "safe": false,
+    "valor": "valor livre"
+  },
+  "chave1": {
+    "safe": true,
+    "sal": "901d8d8aa295faa4ffdb1e5ee5a86d5f",
+    "nonce": "32f32549a97a2f3bbd452b099e7a11533d63152df378d687",
+    "valor": "93483263b3d1a102519f9d4a3480c8053fcf997843c6a8"
+  }
+}

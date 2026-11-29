@@ -1,0 +1,15 @@
+# gerados pelo make e pelos testes
+cofre
+teste_dict
+safe.json
+safe.json.tmp
+testes/obtida_etapa*.txt
+testes/tmp_etapa*/
+# exemplos compilados em apoio/
+apoio/ex1
+apoio/ex2
+apoio/ex3
+apoio/cripto
+apoio/a.out
+apoio/teste.json
+.DS_Store
