@@ -1,4 +1,41 @@
-# Trabalho final de IMD0029: o cofre em `safe.json`
+# Cofre em C
+
+**Estrutura de Dados Básicas I · IMD/UFRN · 2026.2**
+
+O Cofre guarda pares de chave e valor em `safe.json`. Cada comando carrega as entradas em uma tabela hash, consulta ou altera uma chave e, se houver mudança, salva o arquivo. Cada entrada pode ter sua própria senha.
+
+### Uma consulta no terminal
+
+No Linux, abra a pasta do projeto e execute:
+
+```console
+$ make
+$ ./cofre --add disciplina "Estrutura de Dados"
+disciplina
+$ ./cofre --get disciplina
+Estrutura de Dados
+```
+
+Para guardar um valor cifrado, use `./cofre --add --safe armario "valor de exemplo"`. Ao consultar `./cofre --get armario`, o programa pede a senha dessa entrada.
+
+### Por dentro do projeto
+
+| Componente | Como funciona |
+| --- | --- |
+| Dicionário | A função djb2 escolhe o balde. Chaves que caem no mesmo balde ficam em uma lista encadeada. |
+| Arquivo | O leitor interpreta o JSON em C. O escritor salva primeiro em um arquivo temporário e só então substitui o original. |
+| Entradas seguras | Argon2id deriva a chave a partir da senha. XChaCha20-Poly1305 cifra o valor e permite detectar alterações no conteúdo ou no nome da entrada. |
+
+**Validação no Linux Mint.** O comando `make testes SAN=1` passou nas três etapas: oito casos do dicionário, operações com arquivo e operações com senha.
+
+As medições da tabela hash e a divisão do trabalho estão no [relatório do grupo](RELATORIO.md).
+
+---
+
+<details>
+<summary><strong>Guia original do professor · enunciado, etapas e regras</strong></summary>
+
+## Trabalho final de IMD0029: o cofre em `safe.json`
 
 Estrutura de Dados Básicas I · IMD/UFRN · 2026.2 · Prof. Alexandre Varella
 
@@ -133,3 +170,5 @@ O `RELATORIO.md` explica as decisões, com números:
 - Nenhuma biblioteca além da libc e do Monocypher: sem biblioteca de JSON, sem `rand()` para criptografia.
 - A senha não vai para o arquivo, para a tela nem para um `printf` de depuração.
 - O código compila sem aviso com `-Wall -Wextra -std=c11`.
+
+</details>
