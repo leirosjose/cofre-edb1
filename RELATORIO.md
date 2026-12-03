@@ -65,8 +65,6 @@ Então o que pesa é ler e gravar o arquivo e o Argon2id, não a tabela. A hash 
 
 ## 4. Bytes aleatórios e senha
 
-> **[conferir quando a etapa 3 estiver pronta]**
-
 - Sal (16 bytes) e nonce (24 bytes) vêm do `getrandom`, o gerador criptográfico do kernel, e são **novos a cada cifragem**, inclusive no `--set`. Nunca usamos `rand()`, que é previsível.
 - A senha **nunca é gravada**: o cofre sabe se ela está certa tentando decifrar (a tag não confere → código 3).
 - A senha, a chave derivada e o texto decifrado passam por `crypto_wipe` depois do uso.
@@ -83,10 +81,10 @@ Para um trabalho didático é aceitável, porque o conteúdo continua protegido.
 
 ## 6. Divisão do trabalho
 
-> **[a completar pelo grupo]**
+Divisão combinada pelo grupo. A implementação das etapas 2 e 3 teve auxílio de IA. Gabriel revisou as três etapas e executou `make testes SAN=1` no Linux Mint. O dicionário passou nos oito casos da etapa 1, e todos os casos das etapas 2 e 3 passaram.
 
 | etapa | conduziu | revisou |
 |---|---|---|
-| 1 · `dict.c` e experimento | José Ricardo | |
-| 2 · `arquivo.c` e `main` | | |
-| 3 · `segredo.c` e `main` | | |
+| 1 · `dict.c` e experimento | José Ricardo | Gabriel |
+| 2 · `arquivo.c` e `main` | Gabriel | Gabriel |
+| 3 · `segredo.c` e `main` | Fabrício (responsável pela etapa); Gabriel (integração) | Gabriel |

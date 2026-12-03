@@ -47,13 +47,18 @@ static void liberar_entrada(Entrada *e) {
     free(e->nonce);
 }
 
-static Entrada copiar_entrada(const Entrada *e) {
+static int copiar_entrada(const Entrada *e, Entrada *destino) {
     Entrada c;
     c.safe = e->safe;
     c.valor = copiar_texto(e->valor);
     c.sal = copiar_texto(e->sal);
     c.nonce = copiar_texto(e->nonce);
-    return c;
+    if ((e->valor && !c.valor) || (e->sal && !c.sal) || (e->nonce && !c.nonce)) {
+        liberar_entrada(&c);
+        return -1;
+    }
+    *destino = c;
+    return 0;
 }
 
 static void liberar_no(No *no) {
@@ -72,9 +77,9 @@ static No *achar(const Dict *d, const char *chave) {
 }
 
 // so muda os nos de lista, n copia nd
-static void redimensionar(Dict *d, size_t novo_m) {
+static int redimensionar(Dict *d, size_t novo_m) {
     No **novos = calloc(novo_m, sizeof(No *));
-    if (novos == NULL) return;
+    if (novos == NULL) return -1;
 
     for (size_t i = 0; i < d->m; i++) {
         No *no = d->baldes[i];
@@ -89,6 +94,7 @@ static void redimensionar(Dict *d, size_t novo_m) {
     free(d->baldes);
     d->baldes = novos;
     d->m = novo_m;
+    return 0;
 }
 
 Dict *dict_criar(size_t capacidade) {
@@ -126,14 +132,16 @@ int dict_inserir(Dict *d, const char *chave, const Entrada *e) {
     // ja existe, so troca
     No *existe = achar(d, chave);
     if (existe != NULL) {
+        Entrada nova;
+        if (copiar_entrada(e, &nova) != 0) return -1;
         liberar_entrada(&existe->e);
-        existe->e = copiar_entrada(e);
+        existe->e = nova;
         return 0;
     }
 
     // ia passar do limite, dobra antes
-    if (d->n + 1 > LIMITE_CARGA * d->m)
-        redimensionar(d, d->m * 2);
+    if (d->n + 1 > LIMITE_CARGA * d->m &&
+        redimensionar(d, d->m * 2) != 0) return -1;
 
     No *no = malloc(sizeof(No));
     if (no == NULL) return -1;
@@ -142,7 +150,11 @@ int dict_inserir(Dict *d, const char *chave, const Entrada *e) {
         free(no);
         return -1;
     }
-    no->e = copiar_entrada(e);
+    if (copiar_entrada(e, &no->e) != 0) {
+        free(no->chave);
+        free(no);
+        return -1;
+    }
 
     // entra na cabeça da lista
     size_t i = indice(chave, d->m);
