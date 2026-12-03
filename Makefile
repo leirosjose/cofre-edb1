@@ -16,7 +16,7 @@ ifdef SAN
   CFLAGS += -g -fsanitize=address,undefined
 endif
 
-MODULOS = cofre.c dict.c arquivo.c segredo.c
+MODULOS = cofre.c dict.c arquivo.c segredo.c apoio/cripto.c apoio/hex.c apoio/aleatorio.c
 CRIPTO  = monocypher/monocypher.c
 
 # cofre e teste_dict recompilam sempre: trocar SAN=1 não pede make clean
